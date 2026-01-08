@@ -12,6 +12,15 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "express": "^5.2.1",
     "ws": "^8.19.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirmalthomasnitc/sensor-server-front.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirmalthomasnitc/sensor-server-front/issues"
+  },
+  "homepage": "https://github.com/nirmalthomasnitc/sensor-server-front#readme"
 }
