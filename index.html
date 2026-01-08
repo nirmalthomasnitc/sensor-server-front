@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>DHT11 Dashboard</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+<h2>Live DHT11 Sensor Data</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ESP32 ID</th>
+      <th>Temperature (°C)</th>
+      <th>Humidity (%)</th>
+    </tr>
+  </thead>
+  <tbody id="data"></tbody>
+</table>
+
+<script>
+  const ws = new WebSocket("ws://localhost:8080/client");
+  const tbody = document.getElementById("data");
+
+  ws.onmessage = event => {
+    const sensors = JSON.parse(event.data);
+    tbody.innerHTML = "";
+
+    sensors.forEach(s => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${s.id}</td>
+        <td>${s.temp}</td>
+        <td>${s.humidity}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  };
+</script>
+
+</body>
+</html>
+
